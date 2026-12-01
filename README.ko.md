@@ -28,4 +28,9 @@ python -m csdtc.tolerance --out outputs  # C34 × LJ5 공정 편차 지도 (약 
 실리콘 두께 350 µm는 논문에 없어 추정한 값이며, 결과는 논문 저자의 수치가 아니라 이 저장소의 재현값입니다.
 HFSS 모델 작성 스크립트는 포함하지 않고, 후처리와 필수 S 파라미터 데이터만 담았습니다.
 
+## 기술 보고서 및 후속 4Q 링 교차검증
+
+- **2Q 셀 재현·개선 보고서 (PDF)**: [CSDTC_HFSS_Report_2026.pdf](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_HFSS_Report_2026.pdf) — 접지 귀환 결합(`C12 < 0`) 규명, 제작 가능 CPW·에어브리지·TSV 개선안(`cpw_retuned`), 공정 편차 지도, 자계·귀환 전류 `−17.1 dB` 비교.
+- **4Q 전체 링 EM 교차검증 보고서 (PDF, 10쪽)**: [CSDTC_4Q_CrossVerification_Report_2026.pdf](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf) — `cpw_retuned` 플럭스 의존 5포트 BBQ(ON/OFF `1,395배`) 및 시간 영역 CZ(`99.66%`, `172.4 ns`) 검증, 팀 4Q 링 기준안(`HFSS_4th`) 12모드 가법 드레스드 RSPT2 감사 및 HFSS 6종·Q3D 1종 실측(8개 평면 에어브리지 + 중앙 TSV: 이웃 4변 대기 `|ZZ| = 18.43–35.05 kHz`, 대각 `Q2–Q4 −0.248 kHz` [208배 억제], 4변 CZ `99.45–99.71%`).
+
 MIT License — [LICENSE](./LICENSE) 참고.

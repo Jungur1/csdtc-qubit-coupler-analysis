@@ -60,6 +60,11 @@ Geometry, assumptions and reference HFSS-eigenmode/EPR numbers for the `cpw_retu
 `tests/` freezes the results above (`tests/expected/`) and checks: no Ansys/pyEPR import, passive and correctly ordered S-parameters,
 Table-SI reproduction, BBQ ↔ circuit-model agreement, per-cell BBQ regression, tolerance-map corners, and that perturbing C34/LJ5 does not leak global state.
 
+## Technical Reports & Follow-up (4Q Ring Cross-Verification)
+
+- **2Q Cell Redesign Report (PDF)**: [CSDTC_HFSS_Report_2026.pdf](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_HFSS_Report_2026.pdf) — full-wave ground-return diagnosis (`C12 < 0`), manufacturable CPW + airbridge + TSV cell (`cpw_retuned`), tolerance map, and field comparison (`−17.1 dB`).
+- **4Q Ring EM Cross-Verification Report (PDF, 10 pp.)**: [CSDTC_4Q_CrossVerification_Report_2026.pdf](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf) — extends `cpw_retuned` to flux-dependent 5-port BBQ (`1,395×` ON/OFF) and time-domain CZ (`99.66%`, `172.4 ns`), and audits a 4-qubit full-ring baseline (`HFSS_4th`) via 12-mode additive dressed RSPT2 + 6 HFSS / 1 Q3D runs (**8 planar airbridges + central TSV**: neighbor idle `|ZZ| = 18.43–35.05 kHz`, diagonal `Q2–Q4 −0.248 kHz` [208× suppression], 4-edge CZ `99.45–99.71%`).
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
