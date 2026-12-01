@@ -1,0 +1,113 @@
+{
+ "description": "Manufacturable 2Q + CSDTC cell with narrowed CPW channel (40 um slot), 3 short airbridges per channel (70 um span), and 250 um pitch TSVs, retuned with 9 geometric variables",
+ "assumptions": [
+  "silicon 350 um with backside ground (thickness not in the paper)",
+  "10 um junction leads",
+  "CPW channel 40 um wide (channel_half_h=20 um), center trace 9.85 um, 15.1 um gaps",
+  "airbridges 10 um wide, 5 um high, 70 um span, 3 per channel",
+  "TSV 80x80 um at 250 um pitch (80 um keep-out margin from opening)",
+  "no readout/control lines, lid 1.5 mm"
+ ],
+ "dimensions_um": {
+  "x1": 717.0,
+  "r1": 175.95,
+  "cav1": 292.0,
+  "arc_gap1": 20.5,
+  "arc_deg1": 21.32,
+  "x2": 674.0,
+  "r2": 140.57,
+  "cav2": 260.0,
+  "arc_gap2": 21.1,
+  "arc_deg2": 28.04,
+  "arc_w": 18.5,
+  "trace_w": 9.85,
+  "pad_w": 41.69,
+  "pad_h": 332.95,
+  "pad_gap": 11.72,
+  "cpl_half_w": 183.66,
+  "cpl_half_h": 242.0,
+  "channel_half_h": 20.0,
+  "chip_half_x": 1350.0,
+  "chip_half_y": 650.0,
+  "chip_t": 350.0,
+  "eps_r": 11.45,
+  "bridges_per_channel": 3,
+  "tsv_pitch": 250.0
+ },
+ "hfss_effective_cap_fF_at_4p25GHz": {
+  "C11": 107.679,
+  "C22": 79.8785,
+  "C33": 86.211,
+  "C44": 86.4955,
+  "C12": -0.011,
+  "C13": 12.6795,
+  "C14": 0.1395,
+  "C23": 0.1315,
+  "C24": 12.771,
+  "C34": 30.663
+ },
+ "quantization": {
+  "5port_bbq": {
+   "ZZ_kHz": -39.6,
+   "node_T_ZZ_kHz": -41.1,
+   "node_open5_ZZ_kHz": -37.5,
+   "linear_GHz": [
+    4.116,
+    4.6535,
+    6.1732,
+    6.5353
+   ],
+   "dressed_GHz": [
+    3.9541,
+    4.445,
+    5.9979,
+    6.3835
+   ],
+   "elements": 57629,
+   "source": "cpw_retuned.s5p"
+  },
+  "eigenmode_epr_10pass": {
+   "ZZ_kHz": -39.92,
+   "linear_GHz": [
+    4.1051,
+    4.6473,
+    6.1071,
+    6.4593
+   ],
+   "dressed_GHz": [
+    3.9441,
+    4.4398,
+    5.9356,
+    6.3104
+   ],
+   "elements": 29397
+  },
+  "eigenmode_epr_12pass": {
+   "ZZ_kHz": -38.73,
+   "linear_GHz": [
+    4.1126,
+    4.6561,
+    6.1562,
+    6.51
+   ],
+   "dressed_GHz": [
+    3.9509,
+    4.4477,
+    5.9822,
+    6.3593
+   ],
+   "elements": 49428
+  }
+ },
+ "paper": {
+  "dressed_GHz": [
+   3.945,
+   4.443,
+   5.987,
+   6.358
+  ],
+  "ZZ_kHz_flux0": -35.4,
+  "reference": "Li et al. 2025, arXiv:2503.03053"
+ },
+ "provenance": "The geometry above was simulated in Ansys HFSS 2025 R2 (Student): a driven-modal sweep 0.5-6.5 GHz with the five Josephson junctions replaced by 50-ohm lumped ports j1..j5, exported as the 5-port Touchstone file src/csdtc/data/touchstone/cpw_retuned.s5p; and eigenmode runs with pyEPR. The HFSS model scripts are not part of this repository; only this post-processing is."
+}
